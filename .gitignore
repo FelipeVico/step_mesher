@@ -1,0 +1,61 @@
+# macOS / editor noise
+.DS_Store
+*.swp
+*.swo
+*~
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Jupyter transient files
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# Generated study/mesh outputs
+study_tmp/
+study_tmp_*/
+study_tmp_flat/
+VR_step_meshes/
+
+# Generated numerical artifacts
+*.npz
+*.npy
+*_integration.txt
+*_xyzw.txt
+*_model.step
+convergence_results*.csv
+notebooks/convergence_results*.csv
+
+# Generated mesh/data exchange formats
+*.msh
+*.vtk
+*.vtu
+*.mesh
+
+# Generated figures and notebook exports
+notebooks/figures_pdf/
+figures_pdf/
+*.html
+
+# LaTeX build byproducts; keep .tex and final .pdf if desired
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Local secrets/configuration
+.env
+.env.*
