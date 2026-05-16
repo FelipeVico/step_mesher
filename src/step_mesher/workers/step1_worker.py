@@ -424,6 +424,25 @@ def _build_face_helper_curves(face, target_spacing=None):
     adaptor = BRepAdaptor_Surface(face, True)
 
     try:
+        is_doubly_periodic = bool(adaptor.IsUPeriodic()) and bool(adaptor.IsVPeriodic())
+    except Exception:
+        is_doubly_periodic = False
+    try:
+        is_doubly_closed = bool(adaptor.IsUClosed()) and bool(adaptor.IsVClosed())
+    except Exception:
+        is_doubly_closed = False
+
+    if is_doubly_periodic or is_doubly_closed:
+        # Closed genus-one faces (e.g. a torus-like sweep exported as a single
+        # periodic B-spline face) have seam-loop bookkeeping that is fragile
+        # under OCC fragmentation. Gmsh can mesh the original face directly;
+        # adding internal helper curves can make the 1D mesh appear open.
+        return [], {
+            "u_break_count": 0,
+            "v_break_count": 0,
+        }
+
+    try:
         face_tol = max(float(adaptor.Tolerance()), 1e-9)
     except Exception:
         face_tol = 1e-9

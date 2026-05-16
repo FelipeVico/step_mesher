@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "step-mesher"
+version = "0.1.0"
+description = "Tools for generating and validating high-order surface meshes from STEP geometry."
+requires-python = ">=3.10"
+dependencies = [
+    "cadquery",
+    "gmsh",
+    "ipython",
+    "matplotlib",
+    "modepy",
+    "numpy",
+    "pandas",
+    "plotly",
+]
+
+[project.optional-dependencies]
+notebooks = [
+    "jupyter",
+    "jupyter-cadquery",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
